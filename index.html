@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorsoló · Glassmorphism</title>
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <!-- Animált háttér blob-ok -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="app">
+    <header class="header">
+      <h1>🎲 Sorsoló</h1>
+      <p class="subtitle">Sorsolj nyertest stílusosan</p>
+    </header>
+
+    <div class="grid">
+      <!-- BAL PANEL: Résztvevők -->
+      <section class="card participants-card">
+        <h2>Résztvevők</h2>
+
+        <div class="input-row">
+          <input
+            type="text"
+            id="nameInput"
+            placeholder="Név beírása…"
+            autocomplete="off"
+          />
+          <button id="addBtn" class="btn btn-primary">Hozzáadás</button>
+        </div>
+
+        <div class="file-row">
+          <label class="btn btn-ghost file-label">
+            📂 CSV / TXT betöltése
+            <input
+              type="file"
+              id="fileInput"
+              accept=".csv,.txt,text/csv,text/plain"
+              hidden
+            />
+          </label>
+        </div>
+
+        <ul id="participantList" class="participant-list" aria-live="polite"></ul>
+
+        <footer class="card-footer">
+          <span class="count"><span id="count">0</span> résztvevő</span>
+          <button id="clearBtn" class="btn btn-danger-ghost">Lista törlése</button>
+        </footer>
+      </section>
+
+      <!-- JOBB PANEL: Sorsolás -->
+      <section class="card draw-card">
+        <h2>Sorsolás</h2>
+
+        <div class="controls">
+          <label class="control">
+            <span>Nyertesek száma</span>
+            <input type="number" id="winnerCount" value="1" min="1" />
+          </label>
+
+          <label class="control toggle">
+            <input type="checkbox" id="removeAfterDraw" checked />
+            <span>Eltávolítás a listából sorsolás után</span>
+          </label>
+        </div>
+
+        <!-- Slot machine -->
+        <div class="slot" id="slot">
+          <div class="slot-highlight"></div>
+          <div class="slot-reel" id="slotReel">
+            <div class="slot-item placeholder">Adj hozzá résztvevőket…</div>
+          </div>
+          <div class="slot-fade slot-fade-top"></div>
+          <div class="slot-fade slot-fade-bottom"></div>
+        </div>
+
+        <button id="drawBtn" class="btn btn-draw" disabled>
+          🎲 SORSOLÁS
+        </button>
+
+        <div class="winners" id="winners" hidden>
+          <h3>🏆 Nyertesek</h3>
+          <ol id="winnerList"></ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
